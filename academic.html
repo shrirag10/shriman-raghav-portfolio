@@ -14,11 +14,11 @@
 
   <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shriman Raghav Srinivasan | Robotics &amp; Manufacturing Engineer" />
+  <meta property="og:title" content="Shriman Raghav Srinivasan | Manufacturing Engineer" />
   <meta property="og:description" content="Manufacturing Engineer at Tesla Fremont. M.S. Robotics, Northeastern, graduated August 2026. Bridging autonomous systems and production-ready manufacturing." />
   <meta property="og:image" content="images/shriman_portfolio.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shriman Raghav Srinivasan | Robotics &amp; Manufacturing Engineer" />
+  <meta name="twitter:title" content="Shriman Raghav Srinivasan | Manufacturing Engineer" />
   <meta name="twitter:description" content="Manufacturing Engineer at Tesla Fremont. M.S. Robotics, Northeastern, graduated August 2026. Bridging autonomous systems and production-ready manufacturing." />
   <meta name="twitter:image" content="images/shriman_portfolio.png" />
 
@@ -52,7 +52,7 @@
       <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center border transition-colors hover:bg-surface-container" style="border-color: var(--outline-variant); color: var(--on-surface);">
         <span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
       </button>
-      <a href="assets/resumes/General_Manufacturing.pdf" target="_blank" class="hidden md:block border px-6 py-2 rounded-lg font-space text-[0.75rem] uppercase tracking-widest hover:bg-surface-container transition-colors" style="border-color: var(--outline); color: var(--on-surface);">Hire Me</a>
+      <a href="assets/resumes/General_Manufacturing.pdf" target="_blank" class="hidden md:block border px-6 py-2 rounded-lg font-space text-[0.75rem] uppercase tracking-widest hover:bg-surface-container transition-colors" style="border-color: var(--outline); color: var(--on-surface);">Resume</a>
       <button id="mobile-menu-toggle" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center border transition-colors" style="border-color: var(--outline-variant); color: var(--on-surface);">
         <span class="material-symbols-outlined" id="mobile-menu-icon">menu</span>
       </button>
@@ -66,7 +66,7 @@
       <a href="experience.html" class="font-space text-sm uppercase tracking-widest" style="color: var(--on-surface-variant);">Experience</a>
       <a href="publications.html" class="font-space text-sm uppercase tracking-widest" style="color: var(--on-surface-variant);">Publications</a>
       <a href="contact.html" class="font-space text-[0.75rem] uppercase tracking-widest hover:text-primary transition-colors" style="color: var(--on-surface-variant);">Contact</a>
-      <a href="assets/resumes/General_Manufacturing.pdf" target="_blank" class="font-space text-sm uppercase tracking-widest font-bold" style="color: var(--secondary);">Hire Me →</a>
+      <a href="assets/resumes/General_Manufacturing.pdf" target="_blank" class="font-space text-sm uppercase tracking-widest font-bold" style="color: var(--secondary);">Resume →</a>
     </div>
   </div>
 </nav>
@@ -152,11 +152,11 @@
     <div class="project-item bento-card flex flex-col overflow-hidden" data-category="vision">
       <img src="https://raw.githubusercontent.com/shrirag10/Neuflowv3/main/results/readme_vis/vkitti_scene18_0.png" alt="NeuFlow v3" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>layers</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
-        <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">NeuFlow v3</h3>
+        <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">NeuFLOW-v3</h3>
         <div class="text-xs mb-6 flex-grow space-y-1" style="color: var(--on-surface-variant);">
-          <div><strong style="color: var(--on-surface);">S:</strong> Optical flow needed sharper depth discontinuity boundaries.</div>
-          <div><strong style="color: var(--on-surface);">A:</strong> Replaced convex upsampler with a 3-scale implicit neural decoder.</div>
-          <div><strong style="color: var(--on-surface);">R:</strong> Achieved best EPE of 3.15px on the VKITTI2 benchmark.</div>
+          <div><strong style="color: var(--on-surface);">S:</strong> Perception needed motion estimates for chosen regions, not a full recomputed flow field.</div>
+          <div><strong style="color: var(--on-surface);">A:</strong> Built queryable optical flow from camera frames, reusing prior motion work across queries.</div>
+          <div><strong style="color: var(--on-surface);">R:</strong> MS capstone: flow you can query, revisit cheaply, and trust, with confidence to drop weak queries.</div>
         </div>
         <button class="view-details w-full py-2 rounded border text-xs font-space uppercase font-bold tracking-widest hover:bg-surface-container transition-colors" style="border-color: var(--outline-variant); color: var(--on-surface);" data-id="neuflowv3">View Details</button>
       </div>
@@ -311,8 +311,8 @@ window.PROJECT_DATA = {
     "link": "https://github.com/shrirag10/VisionTouch"
   },
   "neuflowv3": {
-    "title": "NeuFlow v3",
-    "desc": "<p class='mb-4'><strong class='text-on-surface'>Situation:</strong> NeuFlow v2 uses a convex upsampling module that averages learned mixing weights over 9 coarse-resolution neighbors to produce full-resolution flow. This approach systematically blurs flow boundaries at depth discontinuities - moving object edges - which is exactly where accurate optical flow matters most for downstream tasks like visual odometry and depth estimation.</p><p class='mb-4'><strong class='text-on-surface'>Task:</strong> Design and integrate a superior upsampling module into NeuFlow v2 that recovers sharp flow boundaries at moving object edges without a prohibitive increase in inference time. Target evaluation: VKITTI2 benchmark End-Point Error (EPE), compared against baseline v2.</p><p class='mb-4'><strong class='text-on-surface'>Action:</strong> Replaced the convex upsampler with a custom implicit neural decoder inspired by InfiniDepth architecture. The decoder queries pixel coordinates as continuous inputs, samples encoder feature maps at three scales (shallow/texture, mid/structure, deep/semantic), and fuses them via a learned gated residual scheme. This allows the decoder to selectively amplify high-frequency boundary information from shallow layers while preserving global motion coherence from deep layers. Trained on FlyingThings3D and fine-tuned on VKITTI2. Ablated each fusion scale independently to validate contribution.</p><p><strong class='text-on-surface'>Result:</strong> Achieved Best EPE of 3.15 pixels on VKITTI2, outperforming the convex upsampler baseline. Visual inspection shows dramatically sharper flow boundaries at vehicle/background transitions. 3-scale fusion outperformed both 1-scale and 2-scale ablations, confirming all three feature resolutions contribute independently. Inference overhead was minimal - implicit decoder adds ~4ms per forward pass on an RTX 4060.</p>",
+    "title": "NeuFLOW-v3 Queried Optical Flow with Calibrated Uncertainty for Region-directed Perception",
+    "desc": "<p class='mb-4'><strong class='text-on-surface'>Situation:</strong> Many robot perception tasks do not need optical flow for every pixel. They need motion estimates for points the system chooses, and they need those estimates again later on the same camera frames without paying for a full recomputation.</p><p class='mb-4'><strong class='text-on-surface'>Task:</strong> Complete an MS capstone on efficient queryable motion estimation from camera frames: flow that can be queried, revisited cheaply, and trusted.</p><p class='mb-4'><strong class='text-on-surface'>Action:</strong> Built NeuFLOW-v3 so a caller can request flow at selected locations, reuse prior motion work instead of recomputing the full image for every query, and read a calibrated confidence value for each query.</p><p><strong class='text-on-surface'>Result:</strong> The thesis produced queryable optical flow with calibrated uncertainty for region-directed perception. Confidence lets weak queries be dropped so the remaining estimates can be used with more trust. Public code and the canonical write-up are on the Neuflowv3 repository, branch v3-dev.</p>",
     "img": "https://raw.githubusercontent.com/shrirag10/Neuflowv3/main/results/readme_vis/vkitti_scene18_0.png",
     "link": "https://github.com/shrirag10/Neuflowv3"
   },
