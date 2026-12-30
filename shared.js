@@ -5,6 +5,7 @@
 
 (function () {
   const html   = document.documentElement;
+  html.classList.add('js');
   const toggle = document.getElementById('theme-toggle');
   const icon   = document.getElementById('theme-icon');
 
@@ -147,5 +148,52 @@
 
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  }
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Top bar: solid at rest, translucent and blurred after scroll.
+  const nav = document.querySelector('nav');
+  if (nav) {
+    nav.classList.add('site-nav');
+    const syncNav = () => {
+      nav.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+  }
+
+  // Short scroll reveals. Content stays visible if JS or motion is reduced.
+  const revealNodes = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealNodes.forEach((node) => node.classList.add('is-visible'));
+  } else if (revealNodes.length) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
+    revealNodes.forEach((node) => revealObserver.observe(node));
+  }
+
+  // Pause the hero material-flow scene when it leaves the viewport.
+  const scene = document.getElementById('flow-scene');
+  if (scene) {
+    const svg = scene.querySelector('svg');
+    if (!svg) {
+      scene.classList.add('is-fallback');
+    } else if (reduceMotion) {
+      scene.classList.add('is-paused');
+    } else if ('IntersectionObserver' in window) {
+      const sceneObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          scene.classList.toggle('is-paused', !entry.isIntersecting);
+        });
+      }, { threshold: 0.15 });
+      sceneObserver.observe(scene);
+    }
   }
 })();

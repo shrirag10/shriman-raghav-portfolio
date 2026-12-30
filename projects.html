@@ -37,7 +37,7 @@
 </head>
 <body class="font-inter antialiased flex flex-col min-h-screen">
 
-<nav class="fixed top-0 w-full z-50 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--outline-variant);">
+<nav class="site-nav fixed top-0 w-full z-50">
   <div class="max-w-[1600px] mx-auto flex justify-between items-center h-20 px-8">
     <a href="index.html" class="flex items-center"><img src="images/shri_logo.png" alt="Shri" class="h-10" style="object-fit: contain; clip-path: inset(0 3px);" /></a>
     <div class="hidden md:flex gap-12">
@@ -71,20 +71,104 @@
   </div>
 </nav>
 
-<main class="max-w-[1600px] mx-auto px-8 pt-32 pb-24 flex flex-col gap-24">
+<main class="max-w-[1600px] mx-auto px-8 pt-32 pb-24 flex flex-col gap-16">
 
-  <section id="projects">
+  <section id="projects" class="reveal">
     <div class="section-label mb-8">Work Portfolios</div>
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
       <div>
-        <h1 class="text-headline-md mb-2" style="color: var(--on-background);">Experience Sectors</h1>
-        <p class="text-body-sm" style="color: var(--on-surface-variant);">Dedicated portfolios spanning manufacturing, production, and advanced research.</p>
+        <h1 class="page-heading mb-2">Projects</h1>
+        <p class="text-body-sm" style="color: var(--on-surface-variant);">Featured work, then dedicated portfolios spanning manufacturing, production, and advanced research.</p>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Tesla -->
-      <a href="tesla.html" class="bento-card p-8 flex flex-col group transition-transform hover:-translate-y-1 cursor-pointer">
+    <div class="featured-bento">
+      <a href="tesla.html" class="project-card project-card-featured">
+        <div class="project-card-media">
+          <svg viewBox="0 0 640 420" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <rect width="640" height="420" fill="#f5f4f1"/>
+            <g transform="translate(320 78)">
+              <polygon points="0,0 240,120 0,240 -240,120" fill="#efece3" stroke="#d2cec0"/>
+              <g transform="translate(-140 68)">
+                <polygon points="0,20 38,39 0,58 -38,39" fill="#d9d4c6"/>
+                <polygon points="-38,39 0,58 0,78 -38,59" fill="#cfc9b8"/>
+                <polygon points="0,58 38,39 38,59 0,78" fill="#c2bbaa"/>
+              </g>
+              <polygon points="-70,108 96,191 62,208 -104,125" fill="#2a2a28"/>
+              <polygon points="-104,125 62,208 62,220 -104,137" fill="#1a1a19"/>
+              <line x1="-86" y1="132" x2="78" y2="214" stroke="#cc1414" stroke-width="3" stroke-dasharray="10 8"/>
+              <g transform="translate(118 158)">
+                <polygon points="0,18 42,39 0,60 -42,39" fill="#cc1414"/>
+                <polygon points="-42,39 0,60 0,78 -42,57" fill="#8a0b0b"/>
+                <polygon points="0,60 42,39 42,57 0,78" fill="#a31212"/>
+              </g>
+              <g transform="translate(-6 162)">
+                <polygon points="0,8 30,23 0,38 -30,23" fill="#ffffff" stroke="#1a1a19"/>
+                <polygon points="-30,23 0,38 0,52 -30,37" fill="#eae8df" stroke="#1a1a19"/>
+                <polygon points="0,38 30,23 30,37 0,52" fill="#dfdcd0" stroke="#1a1a19"/>
+                <circle cx="-13" cy="38" r="4" fill="#1a1a19"/>
+                <circle cx="13" cy="38" r="4" fill="#1a1a19"/>
+                <rect x="-7" y="16" width="14" height="7" rx="2" fill="#cc1414"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="project-card-body">
+          <div class="project-kicker" style="color: var(--secondary);">Tesla · Manufacturing</div>
+          <h2>Autonomous Forklift AMR Deployment</h2>
+          <p>Led deployment of AMR forklifts applying DFM/DFA principles for production material movement.</p>
+          <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+        </div>
+      </a>
+      <a href="academic.html" class="project-card">
+        <div class="project-card-media">
+          <img src="images/neuflowv3.png" alt="NeuFLOW-v3 optical flow visualization" />
+        </div>
+        <div class="project-card-body">
+          <div class="project-kicker" style="color: var(--secondary);">Academic · Capstone</div>
+          <h3>NeuFLOW-v3</h3>
+          <p>Queryable optical flow with calibrated uncertainty for region-directed perception.</p>
+          <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+        </div>
+      </a>
+      <a href="academic.html" class="project-card">
+        <div class="project-card-media">
+          <img src="images/ironstride.png" alt="IronStride humanoid and quadruped control visualization" />
+        </div>
+        <div class="project-card-body">
+          <div class="project-kicker" style="color: var(--secondary);">Academic · Control</div>
+          <h3>IronStride</h3>
+          <p>PPO and SAC standing control for a Unitree H1 humanoid in MuJoCo.</p>
+          <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+        </div>
+      </a>
+      <a href="academic.html" class="project-card">
+        <div class="project-card-media">
+          <img src="images/latentintercept.png" alt="LatentIntercept trajectory plot" />
+        </div>
+        <div class="project-card-body">
+          <div class="project-kicker" style="color: var(--secondary);">Academic · Manipulation</div>
+          <h3>LatentIntercept</h3>
+          <p>World-model planning for a Franka arm intercepting a sliding puck.</p>
+          <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+        </div>
+      </a>
+      <a href="academic.html" class="project-card">
+        <div class="project-card-media">
+          <img src="images/deadreckoning.png" alt="Dead reckoning IMU and GPS plot" />
+        </div>
+        <div class="project-card-body">
+          <div class="project-kicker" style="color: var(--secondary);">Academic · Localization</div>
+          <h3>Dead-Reckoning</h3>
+          <p>IMU and magnetometer fusion for GPS-denied heading and position estimates.</p>
+          <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label mb-8">Experience Sectors</div>
+    <div class="sector-grid">
+      <a href="tesla.html" class="bento-card p-8 flex flex-col group cursor-pointer">
         <div class="flex items-center gap-3 mb-6">
           <span class="material-symbols-outlined text-3xl" style="color: var(--secondary);">precision_manufacturing</span>
         </div>
@@ -97,8 +181,7 @@
         </div>
       </a>
 
-      <!-- Hero MotoCorp -->
-      <a href="hero.html" class="bento-card p-8 flex flex-col group transition-transform hover:-translate-y-1 cursor-pointer">
+      <a href="hero.html" class="bento-card p-8 flex flex-col group cursor-pointer">
         <div class="flex items-center gap-3 mb-6">
           <span class="material-symbols-outlined text-3xl" style="color: var(--secondary);">factory</span>
         </div>
@@ -111,8 +194,7 @@
         </div>
       </a>
 
-      <!-- Academic -->
-      <a href="academic.html" class="bento-card p-8 flex flex-col group transition-transform hover:-translate-y-1 cursor-pointer">
+      <a href="academic.html" class="bento-card p-8 flex flex-col group cursor-pointer">
         <div class="flex items-center gap-3 mb-6">
           <span class="material-symbols-outlined text-3xl" style="color: var(--secondary);">memory</span>
         </div>

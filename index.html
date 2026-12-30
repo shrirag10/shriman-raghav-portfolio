@@ -44,8 +44,7 @@
 <body class="font-inter antialiased flex flex-col min-h-screen">
 
   <!-- NAVIGATION -->
-  <nav class="fixed top-0 w-full z-50 backdrop-blur-md"
-    style="background-color: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--outline-variant);">
+  <nav class="site-nav fixed top-0 w-full z-50">
     <div class="max-w-[1600px] mx-auto flex justify-between items-center h-20 px-8">
       <a href="index.html" class="flex items-center"><img src="images/shri_logo.png" alt="Shri" class="h-10" style="object-fit: contain; clip-path: inset(0 3px);" /></a>
       <div class="hidden md:flex gap-12">
@@ -107,13 +106,11 @@
     </div>
   </nav>
 
-  <main class="max-w-[1600px] mx-auto px-8 pt-40 pb-24 flex flex-col gap-16 lg:gap-32">
+  <main class="max-w-[1600px] mx-auto px-8 pt-40 pb-24 flex flex-col gap-16 lg:gap-24">
 
-    <!-- NEW HERO LAYOUT -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center min-h-[70vh]">
-
-      <!-- Left Column: Copy -->
-      <div class="lg:col-span-6 flex flex-col gap-8">
+    <!-- HERO -->
+    <section class="hero-layout">
+      <div class="hero-copy">
         <h1 class="font-serif leading-[1.05] tracking-tight"
           style="font-size: clamp(3.5rem, 6vw, 5.5rem); color: var(--on-background);">
           Building material flow with autonomy, for abundance
@@ -130,7 +127,7 @@
 
         <div class="flex flex-wrap items-center gap-6 mt-6">
           <a href="assets/resumes/General_Manufacturing.pdf" target="_blank"
-            class="px-8 py-4 rounded font-space text-[0.8rem] uppercase tracking-widest font-bold transition-transform active:scale-95 flex items-center gap-2"
+            class="btn-press px-8 py-4 rounded-lg font-space text-[0.8rem] uppercase tracking-widest font-bold transition-transform active:scale-95 flex items-center gap-2"
             style="background-color: var(--primary); color: var(--on-primary);">
             Resume <span class="material-symbols-outlined text-[1.1rem]">download</span>
           </a>
@@ -142,56 +139,200 @@
         </div>
       </div>
 
-      <!-- Right Column: Stats List -->
-      <div class="lg:col-span-6 flex flex-col gap-[1px] rounded overflow-hidden" style="border: 1px solid var(--outline-variant); background-color: var(--outline-variant);">
+      <div class="flow-scene" id="flow-scene" aria-hidden="false">
+        <svg viewBox="0 0 640 400" role="img" aria-labelledby="flow-scene-title flow-scene-desc">
+          <title id="flow-scene-title">Generic material-flow scene</title>
+          <desc id="flow-scene-desc">An isometric conveyor and mobile robot moving totes between a dock, a line, and a pack station. This is a generic illustration, not a factory record.</desc>
+          <rect width="640" height="400" fill="transparent"/>
+          <g transform="translate(320 70)">
+            <polygon points="0,0 250,125 0,250 -250,125" fill="#efece3" stroke="#d2cec0" stroke-width="1.5"/>
+            <g stroke="#e0dccf" stroke-width="1">
+              <line x1="-200" y1="100" x2="50" y2="225"/>
+              <line x1="-150" y1="75" x2="100" y2="200"/>
+              <line x1="-100" y1="50" x2="150" y2="175"/>
+              <line x1="-50" y1="25" x2="200" y2="150"/>
+              <line x1="200" y1="100" x2="-50" y2="225"/>
+              <line x1="150" y1="75" x2="-100" y2="200"/>
+              <line x1="100" y1="50" x2="-150" y2="175"/>
+              <line x1="50" y1="25" x2="-200" y2="150"/>
+            </g>
 
-        <!-- Stat Item 1 -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-8" style="background-color: var(--surface);">
-          <div class="font-serif text-[2.5rem] w-32 flex-shrink-0" style="color: var(--primary);">
-            AMR
-          </div>
-          <div>
-            <h3 class="font-bold text-[0.95rem] mb-1" style="color: var(--on-surface);">Autonomous Material Handling</h3>
-            <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Deployed autonomous
-              forklift platforms for production material movement.</p>
-          </div>
-        </div>
+            <g transform="translate(-150 70)">
+              <polygon points="0,22 42,43 0,64 -42,43" fill="#d9d4c6"/>
+              <polygon points="-42,43 0,64 0,86 -42,65" fill="#cfc9b8"/>
+              <polygon points="0,64 42,43 42,65 0,86" fill="#c2bbaa"/>
+              <text x="-16" y="108" font-size="11" font-family="Space Grotesk, sans-serif" fill="#52524f">DOCK</text>
+            </g>
 
-        <!-- Stat Item 2 -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-8" style="background-color: var(--surface);">
-          <div class="font-serif text-[2.5rem] w-32 flex-shrink-0" style="color: var(--primary);">
-            Path
-          </div>
-          <div>
-            <h3 class="font-bold text-[0.95rem] mb-1" style="color: var(--on-surface);">Dynamic Path Planning</h3>
-            <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Real-time rerouting
-              for mobile robots with a penalty-optimized Theta* planner.</p>
-          </div>
-        </div>
+            <g transform="translate(-58 96)">
+              <polygon points="0,16 156,94 122,111 -34,33" fill="#2a2a28"/>
+              <polygon points="-34,33 122,111 122,123 -34,45" fill="#1a1a19"/>
+              <polygon points="122,111 156,94 156,106 122,123" fill="#3a3a36"/>
+              <line class="flow-belt flow-anim" x1="-16" y1="38" x2="140" y2="116" stroke="#cc1414" stroke-width="3" stroke-dasharray="10 8"/>
+            </g>
 
-        <!-- Stat Item 3 -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-8" style="background-color: var(--surface);">
-          <div class="font-serif text-[2.5rem] w-32 flex-shrink-0" style="color: var(--primary);">
-            12.4%
-          </div>
-          <div>
-            <h3 class="font-bold text-[0.95rem] mb-1" style="color: var(--on-surface);">Cycle Time Reduction</h3>
-            <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Spearheaded
-              deployment of ABB and Mitsubishi robotic arms applying Lean principles.</p>
-          </div>
-        </div>
+            <g class="flow-box flow-anim" transform="translate(-70 90)">
+              <polygon points="0,8 16,16 0,24 -16,16" fill="#f4efe4" stroke="#cc1414"/>
+              <polygon points="-16,16 0,24 0,36 -16,28" fill="#e4dccb"/>
+              <polygon points="0,24 16,16 16,28 0,36" fill="#d7cfbe"/>
+            </g>
+            <g class="flow-box flow-box-b flow-anim" transform="translate(-70 90)">
+              <polygon points="0,8 16,16 0,24 -16,16" fill="#f4efe4" stroke="#cc1414"/>
+              <polygon points="-16,16 0,24 0,36 -16,28" fill="#e4dccb"/>
+              <polygon points="0,24 16,16 16,28 0,36" fill="#d7cfbe"/>
+            </g>
+            <g class="flow-box flow-box-c flow-anim" transform="translate(-70 90)">
+              <polygon points="0,8 16,16 0,24 -16,16" fill="#f4efe4" stroke="#cc1414"/>
+              <polygon points="-16,16 0,24 0,36 -16,28" fill="#e4dccb"/>
+              <polygon points="0,24 16,16 16,28 0,36" fill="#d7cfbe"/>
+            </g>
 
-        <!-- Stat Item 4 -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-8 p-8" style="background-color: var(--surface);">
-          <div class="font-serif text-[2.5rem] w-32 flex-shrink-0" style="color: var(--primary);">
-            92.3%
-          </div>
-          <div>
-            <h3 class="font-bold text-[0.95rem] mb-1" style="color: var(--on-surface);">Defect Detection Accuracy</h3>
-            <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Developed
-              vision-guided SPC standard systems to minimize manual rework.</p>
-          </div>
+            <g transform="translate(128 168)">
+              <polygon points="0,20 46,43 0,66 -46,43" fill="#cc1414"/>
+              <polygon points="-46,43 0,66 0,86 -46,63" fill="#8a0b0b"/>
+              <polygon points="0,66 46,43 46,63 0,86" fill="#a31212"/>
+              <text x="-14" y="108" font-size="11" font-family="Space Grotesk, sans-serif" fill="#52524f">LINE</text>
+            </g>
+
+            <g transform="translate(158 62)">
+              <polygon points="0,18 36,36 0,54 -36,36" fill="#ffffff" stroke="#d2cec0"/>
+              <polygon points="-36,36 0,54 0,74 -36,56" fill="#f5f4f1" stroke="#d2cec0"/>
+              <polygon points="0,54 36,36 36,56 0,74" fill="#eae8df" stroke="#d2cec0"/>
+              <text x="-16" y="94" font-size="11" font-family="Space Grotesk, sans-serif" fill="#52524f">PACK</text>
+            </g>
+
+            <g class="flow-robot flow-anim" transform="translate(-8 168)">
+              <ellipse cx="0" cy="34" rx="30" ry="11" fill="rgba(26,26,25,0.12)"/>
+              <polygon points="0,8 32,24 0,40 -32,24" fill="#ffffff" stroke="#1a1a19"/>
+              <polygon points="-32,24 0,40 0,54 -32,38" fill="#eae8df" stroke="#1a1a19"/>
+              <polygon points="0,40 32,24 32,38 0,54" fill="#dfdcd0" stroke="#1a1a19"/>
+              <circle cx="-14" cy="40" r="4" fill="#1a1a19"/>
+              <circle cx="14" cy="40" r="4" fill="#1a1a19"/>
+              <rect x="-8" y="16" width="16" height="8" rx="2" fill="#cc1414"/>
+            </g>
+          </g>
+        </svg>
+        <div class="flow-scene-fallback">
+          Generic material-flow illustration: a dock, conveyor, mobile robot, line, and pack station. Animation is optional; the layout stays readable without it.
         </div>
+      </div>
+    </section>
+
+    <section class="stat-grid reveal" aria-label="Selected work highlights">
+      <article class="bento-card stat-card">
+        <div class="stat-value">AMR</div>
+        <h3 class="font-bold text-[0.95rem]" style="color: var(--on-surface);">Autonomous Material Handling</h3>
+        <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Deployed autonomous
+          forklift platforms for production material movement.</p>
+      </article>
+      <article class="bento-card stat-card">
+        <div class="stat-value">Path</div>
+        <h3 class="font-bold text-[0.95rem]" style="color: var(--on-surface);">Dynamic Path Planning</h3>
+        <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Real-time rerouting
+          for mobile robots with a penalty-optimized Theta* planner.</p>
+      </article>
+      <article class="bento-card stat-card">
+        <div class="stat-value">12.4%</div>
+        <h3 class="font-bold text-[0.95rem]" style="color: var(--on-surface);">Cycle Time Reduction</h3>
+        <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Spearheaded
+          deployment of ABB and Mitsubishi robotic arms applying Lean principles.</p>
+      </article>
+      <article class="bento-card stat-card">
+        <div class="stat-value">92.3%</div>
+        <h3 class="font-bold text-[0.95rem]" style="color: var(--on-surface);">Defect Detection Accuracy</h3>
+        <p class="text-[0.85rem] leading-relaxed" style="color: var(--on-surface-variant);">Developed
+          vision-guided SPC standard systems to minimize manual rework.</p>
+      </article>
+    </section>
+
+    <section id="featured-projects" class="reveal">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="text-[0.65rem] font-space uppercase tracking-widest font-bold"
+          style="color: var(--on-surface-variant);">Featured Projects</div>
+        <div class="flex-grow h-px" style="background-color: var(--outline-variant);"></div>
+      </div>
+      <div class="featured-bento">
+        <a href="tesla.html" class="project-card project-card-featured">
+          <div class="project-card-media">
+            <svg viewBox="0 0 640 420" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+              <rect width="640" height="420" fill="#f5f4f1"/>
+              <g transform="translate(320 78)">
+                <polygon points="0,0 240,120 0,240 -240,120" fill="#efece3" stroke="#d2cec0"/>
+                <g transform="translate(-140 68)">
+                  <polygon points="0,20 38,39 0,58 -38,39" fill="#d9d4c6"/>
+                  <polygon points="-38,39 0,58 0,78 -38,59" fill="#cfc9b8"/>
+                  <polygon points="0,58 38,39 38,59 0,78" fill="#c2bbaa"/>
+                </g>
+                <polygon points="-70,108 96,191 62,208 -104,125" fill="#2a2a28"/>
+                <polygon points="-104,125 62,208 62,220 -104,137" fill="#1a1a19"/>
+                <line x1="-86" y1="132" x2="78" y2="214" stroke="#cc1414" stroke-width="3" stroke-dasharray="10 8"/>
+                <g transform="translate(118 158)">
+                  <polygon points="0,18 42,39 0,60 -42,39" fill="#cc1414"/>
+                  <polygon points="-42,39 0,60 0,78 -42,57" fill="#8a0b0b"/>
+                  <polygon points="0,60 42,39 42,57 0,78" fill="#a31212"/>
+                </g>
+                <g transform="translate(-6 162)">
+                  <polygon points="0,8 30,23 0,38 -30,23" fill="#ffffff" stroke="#1a1a19"/>
+                  <polygon points="-30,23 0,38 0,52 -30,37" fill="#eae8df" stroke="#1a1a19"/>
+                  <polygon points="0,38 30,23 30,37 0,52" fill="#dfdcd0" stroke="#1a1a19"/>
+                  <circle cx="-13" cy="38" r="4" fill="#1a1a19"/>
+                  <circle cx="13" cy="38" r="4" fill="#1a1a19"/>
+                  <rect x="-7" y="16" width="14" height="7" rx="2" fill="#cc1414"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="project-card-body">
+            <div class="project-kicker" style="color: var(--secondary);">Tesla · Manufacturing</div>
+            <h2>Autonomous Forklift AMR Deployment</h2>
+            <p>Led deployment of AMR forklifts applying DFM/DFA principles for production material movement.</p>
+            <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+          </div>
+        </a>
+        <a href="academic.html" class="project-card">
+          <div class="project-card-media">
+            <img src="images/neuflowv3.png" alt="NeuFLOW-v3 optical flow visualization" />
+          </div>
+          <div class="project-card-body">
+            <div class="project-kicker" style="color: var(--secondary);">Academic · Capstone</div>
+            <h3>NeuFLOW-v3</h3>
+            <p>Queryable optical flow with calibrated uncertainty for region-directed perception.</p>
+            <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+          </div>
+        </a>
+        <a href="academic.html" class="project-card">
+          <div class="project-card-media">
+            <img src="images/ironstride.png" alt="IronStride humanoid and quadruped control visualization" />
+          </div>
+          <div class="project-card-body">
+            <div class="project-kicker" style="color: var(--secondary);">Academic · Control</div>
+            <h3>IronStride</h3>
+            <p>PPO and SAC standing control for a Unitree H1 humanoid in MuJoCo.</p>
+            <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+          </div>
+        </a>
+        <a href="academic.html" class="project-card">
+          <div class="project-card-media">
+            <img src="images/latentintercept.png" alt="LatentIntercept trajectory plot" />
+          </div>
+          <div class="project-card-body">
+            <div class="project-kicker" style="color: var(--secondary);">Academic · Manipulation</div>
+            <h3>LatentIntercept</h3>
+            <p>World-model planning for a Franka arm intercepting a sliding puck.</p>
+            <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+          </div>
+        </a>
+        <a href="academic.html" class="project-card">
+          <div class="project-card-media">
+            <img src="images/deadreckoning.png" alt="Dead reckoning IMU and GPS plot" />
+          </div>
+          <div class="project-card-body">
+            <div class="project-kicker" style="color: var(--secondary);">Academic · Localization</div>
+            <h3>Dead-Reckoning</h3>
+            <p>IMU and magnetometer fusion for GPS-denied heading and position estimates.</p>
+            <span class="project-card-link">View project <span class="material-symbols-outlined text-[1rem]">arrow_forward</span></span>
+          </div>
+        </a>
       </div>
     </section>
   </main>
@@ -199,7 +340,7 @@
   <div style="background-color: var(--surface-container-lowest); width: 100%;">
     <main class="max-w-[1600px] mx-auto px-8 py-24 flex flex-col gap-16">
       <!-- ABOUT SECTION -->
-      <section id="about" class="flex flex-col gap-12" style="scroll-margin-top: 100px;">
+      <section id="about" class="flex flex-col gap-12 reveal" style="scroll-margin-top: 100px;">
 
         <!-- Section Header Line -->
         <div class="flex items-center gap-4">
@@ -280,7 +421,7 @@
 
       
       <!-- EXPERTISE / DOMAINS SECTION -->
-      <section class="flex flex-col gap-12 mt-16 mb-16" id="expertise">
+      <section class="flex flex-col gap-12 mt-16 mb-16 reveal" id="expertise">
         <!-- Section Header Line -->
         <div class="flex items-center gap-4">
           <div class="text-[0.65rem] font-space uppercase tracking-widest font-bold" style="color: var(--on-surface-variant);">Expertise &amp; Domains</div>
@@ -436,7 +577,7 @@
       </section>
 
       <!-- PERSONAL INTERESTS -->
-      <section class="bento-card p-8 mb-8">
+      <section class="bento-card p-8 mb-8 reveal">
         <div class="flex items-center gap-3 mb-8">
           <span class="material-symbols-outlined" style="color: var(--secondary);">explore</span>
           <h3 class="font-bold text-lg" style="color: var(--on-surface);">Beyond Robotics</h3>
