@@ -37,7 +37,7 @@
 </head>
 <body class="font-inter antialiased flex flex-col min-h-screen">
 
-<nav class="fixed top-0 w-full z-50 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--outline-variant);">
+<nav class="site-nav fixed top-0 w-full z-50">
   <div class="max-w-[1600px] mx-auto flex justify-between items-center h-20 px-8">
     <a href="index.html" class="flex items-center"><img src="images/shri_logo.png" alt="Shri" class="h-10" style="object-fit: contain; clip-path: inset(0 3px);" /></a>
     <div class="hidden md:flex gap-12">
@@ -74,12 +74,12 @@
 <main class="max-w-[1600px] mx-auto px-8 pt-32 pb-24 flex flex-col gap-16">
 
   <!-- Header -->
-  <section>
+  <section class="reveal">
     <a href="projects.html" class="inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest mb-8 hover:underline" style="color: var(--secondary);"><span class="material-symbols-outlined text-[1rem]">arrow_back</span> Back to Projects</a>
     <div class="section-label mb-8">Tesla Inc. · Fremont Factory</div>
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
       <div>
-        <h1 class="text-headline-md mb-2" style="color: var(--on-background);">Manufacturing Integration</h1>
+        <h1 class="page-heading mb-2">Manufacturing Integration</h1>
         <p class="text-body-sm" style="color: var(--on-surface-variant);">Deployment of AMRs, path planning, and reliability engineering.</p>
       </div>
       <div class="flex gap-2">
@@ -93,7 +93,7 @@
   <!-- Projects Grid -->
   <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="robotics">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="robotics">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">precision_manufacturing</span>
       </div>
@@ -108,7 +108,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="robotics">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="robotics">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">route</span>
       </div>
@@ -123,7 +123,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="reliability">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="reliability">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">troubleshoot</span>
       </div>
@@ -138,7 +138,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="reliability">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="reliability">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">visibility</span>
       </div>
@@ -153,7 +153,7 @@
       </div>
     </div>
     
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="robotics">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="robotics">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">conveyor_belt</span>
       </div>

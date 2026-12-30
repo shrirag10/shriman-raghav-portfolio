@@ -37,7 +37,7 @@
 </head>
 <body class="font-inter antialiased flex flex-col min-h-screen">
 
-<nav class="fixed top-0 w-full z-50 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--outline-variant);">
+<nav class="site-nav fixed top-0 w-full z-50">
   <div class="max-w-[1600px] mx-auto flex justify-between items-center h-20 px-8">
     <a href="index.html" class="flex items-center"><img src="images/shri_logo.png" alt="Shri" class="h-10" style="object-fit: contain; clip-path: inset(0 3px);" /></a>
     <div class="hidden md:flex gap-12">
@@ -73,12 +73,13 @@
 
 <main class="max-w-[1600px] mx-auto px-8 pt-32 pb-24 flex flex-col gap-16">
 
-  <section id="experience">
+  <section id="experience" class="reveal">
     <div class="section-label mb-8">Professional Trajectory</div>
-    <h1 class="text-headline-md mb-12" style="color: var(--on-background);">Experience</h1>
-    <div class="flex flex-col gap-6">
+    <h1 class="page-heading mb-12">Experience</h1>
+    <div class="experience-timeline">
 
       <!-- Tesla full-time -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">MAY 2026 - PRESENT</div>
         <div class="flex-grow">
@@ -100,8 +101,10 @@
           </ul>
         </div>
       </div>
+      </div>
 
       <!-- Tesla internship -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">APR 2025 - DEC 2025</div>
         <div class="flex-grow">
@@ -125,8 +128,10 @@
           <a href="tesla.html" class="inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest mt-6 hover:underline" style="color: var(--primary);">View Projects <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
         </div>
       </div>
+      </div>
 
       <!-- Research Assistant -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">MAR 2025 - DEC 2025</div>
         <div class="flex-grow">
@@ -147,8 +152,10 @@
           </ul>
         </div>
       </div>
+      </div>
 
       <!-- Hero MotoCorp Assistant Manager -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">JUL 2023 - AUG 2024</div>
         <div class="flex-grow">
@@ -171,8 +178,10 @@
           <a href="hero.html" class="inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest mt-6 hover:underline" style="color: var(--primary);">View Projects <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
         </div>
       </div>
+      </div>
 
       <!-- Hero MotoCorp GET Battery -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">JUN 2023 - JUL 2023</div>
         <div class="flex-grow">
@@ -188,8 +197,10 @@
           <div class="text-sm font-space font-bold tracking-wide" style="color: var(--secondary);">GET-Battery Pack Assembly-Automation/Robotics</div>
         </div>
       </div>
+      </div>
 
       <!-- Hero MotoCorp GET -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">JUL 2022 - MAY 2023</div>
         <div class="flex-grow">
@@ -205,8 +216,10 @@
           <div class="text-sm font-space font-bold tracking-wide" style="color: var(--secondary);">Graduate Engineering Trainee-Automation/Robotics</div>
         </div>
       </div>
+      </div>
 
       <!-- Royal Enfield -->
+      <div class="experience-item">
       <div class="bento-card p-8 flex flex-col md:flex-row gap-6 md:gap-12 items-start">
         <div class="font-space text-xs w-48 flex-shrink-0 pt-1" style="color: var(--on-surface-variant);">DEC 2018 - JAN 2019</div>
         <div class="flex-grow">
@@ -226,6 +239,7 @@
             <li class="flex gap-3"><span class="mt-1" style="color: var(--secondary);">→</span> Optimized material loading automation to reduce waste by 5%.</li>
           </ul>
         </div>
+      </div>
       </div>
 
     </div>

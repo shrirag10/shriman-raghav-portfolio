@@ -25,6 +25,15 @@ html {
   --background: #fbfaf5;
   --on-background: #1a1a19;
   --shadow: 0px 4px 20px rgba(0,0,0,0.04);
+  --shadow-hover: 0 12px 28px rgba(26, 26, 25, 0.08);
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --space-page-x: 2rem;
+  --space-section: 4rem;
+  --nav-height: 5rem;
+  --focus-ring: 2px solid var(--primary);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -55,21 +64,73 @@ html.dark body {
   --background: #000000;
   --on-background: #ffffff;
   --shadow: none;
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 body { background-color: var(--background); color: var(--on-background); }
 
-.bento-card {
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.site-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--outline-variant);
+  transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+.site-nav.is-scrolled {
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 8px 24px rgba(26, 26, 25, 0.04);
+}
+
+@supports ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+  .site-nav.is-scrolled {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(12px)) or (backdrop-filter: blur(12px))) {
+  .site-nav.is-scrolled {
+    background-color: var(--surface);
+  }
+}
+
+.bento-card,
+.project-card,
+.glass-card {
   background-color: var(--surface-container-lowest);
   border: 1px solid var(--outline-variant);
-  border-radius: 1rem;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  border-radius: var(--radius-card);
+  transition: box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.bento-card:hover {
-  box-shadow: var(--shadow);
+
+.bento-card:hover,
+.project-card:hover {
+  box-shadow: var(--shadow-hover);
   border-color: var(--outline);
 }
-.dark .bento-card:hover {
+
+.project-card:hover,
+a.bento-card:hover {
+  transform: translateY(-3px);
+}
+
+.project-card:active,
+a.bento-card:active,
+button:active,
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+.dark .bento-card:hover,
+.dark .project-card:hover {
   background-color: var(--surface-container);
   border-color: #3d3d3d;
 }
@@ -101,6 +162,22 @@ body { background-color: var(--background); color: var(--on-background); }
   background-color: var(--outline-variant);
 }
 
+.page-heading {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--on-background);
+}
+
+.tech-tag-mono,
+.project-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Modal */
 #project-modal { display: none; opacity: 0; transition: opacity 0.3s ease; }
 #project-modal.open { display: flex; opacity: 1; }
@@ -112,7 +189,8 @@ body { background-color: var(--background); color: var(--on-background); }
   transition: max-height 0.3s ease;
 }
 .mobile-nav-drawer.open {
-  max-height: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
 }
 
 /* Image placeholder when no image available */
@@ -126,7 +204,7 @@ body { background-color: var(--background); color: var(--on-background); }
 }
 
 /* -------------------------------------------
-   CONTACT PAGE UTILITIES 
+   CONTACT PAGE UTILITIES
    ------------------------------------------- */
 .text-gradient-animate {
   background: linear-gradient(to right, var(--primary), var(--secondary), var(--primary));
@@ -141,18 +219,348 @@ body { background-color: var(--background); color: var(--on-background); }
 }
 
 .glass-card {
-  background: color-mix(in srgb, var(--surface) 40%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid color-mix(in srgb, var(--outline) 30%, transparent);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: var(--surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .glass-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-  border-color: var(--primary);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transform: translateY(-3px);
+  border-color: var(--outline);
+  box-shadow: var(--shadow-hover);
 }
-.dark .glass-card:hover {
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+
+/* -------------------------------------------
+   HERO + MATERIAL FLOW SCENE
+   ------------------------------------------- */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.flow-scene {
+  position: relative;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 42%),
+    var(--surface);
+  overflow: hidden;
+}
+
+.flow-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flow-scene-fallback {
+  display: none;
+  padding: 2rem;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.flow-scene.is-fallback .flow-scene-fallback,
+.flow-scene:not(:has(svg)) .flow-scene-fallback {
+  display: block;
+}
+
+.flow-scene.is-paused .flow-anim,
+.flow-scene.is-paused .flow-box,
+.flow-scene.is-paused .flow-robot {
+  animation-play-state: paused;
+}
+
+.flow-box { animation: boxTravel 7s linear infinite; }
+.flow-box-b { animation-delay: -2.3s; }
+.flow-box-c { animation-delay: -4.6s; }
+.flow-robot { animation: robotTravel 9s ease-in-out infinite; }
+.flow-belt { animation: beltShift 1.4s linear infinite; }
+
+@keyframes boxTravel {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(168px, 84px); }
+}
+
+@keyframes robotTravel {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(92px, -46px); }
+}
+
+@keyframes beltShift {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -24; }
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.stat-card .stat-value {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+/* -------------------------------------------
+   FEATURED PROJECT BENTO
+   ------------------------------------------- */
+.featured-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card-media {
+  position: relative;
+  height: 180px;
+  background: #f5f4f1;
+  overflow: hidden;
+}
+
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card-media svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  flex: 1;
+}
+
+.project-card h2,
+.project-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.project-card p {
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.project-card-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
+.project-card-featured .project-card-media {
+  height: 240px;
+}
+
+.sector-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Experience timeline */
+.experience-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: var(--outline-variant);
+}
+
+.experience-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.experience-item::before {
+  content: '';
+  position: absolute;
+  left: 0.4rem;
+  top: 1.7rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+html.js .reveal.is-visible,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card-featured {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .project-card-featured .project-card-media {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .sector-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
+    min-height: 62vh;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .featured-bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .project-card-featured {
+    grid-column: span 2;
+    grid-row: span 2;
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-featured .project-card-media {
+    height: auto;
+    min-height: 280px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  :root { --space-page-x: 1.15rem; }
+
+  main.px-8,
+  nav .px-8,
+  footer .px-8 {
+    padding-left: var(--space-page-x) !important;
+    padding-right: var(--space-page-x) !important;
+  }
+}
+
+.project-item.bento-card:hover {
+  transform: translateY(-3px);
+}
+
+a[href$=".pdf"]:hover,
+.btn-press:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+.mobile-nav-drawer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem !important;
+}
+
+.skill-pct { color: var(--primary) !important; }
+.skill-bar-fill {
+  background: var(--primary) !important;
+  box-shadow: none !important;
+}
+.tool-pill:hover,
+.cert-badge:hover,
+.tech-tag:hover {
+  border-color: var(--primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal,
+  .bento-card,
+  .project-card,
+  .glass-card,
+  .site-nav,
+  .text-gradient-animate,
+  .flow-box,
+  .flow-robot,
+  .flow-belt,
+  .skill-bar-fill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+  }
 }

@@ -37,7 +37,7 @@
 </head>
 <body class="font-inter antialiased flex flex-col min-h-screen">
 
-<nav class="fixed top-0 w-full z-50 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--surface) 85%, transparent); border-bottom: 1px solid var(--outline-variant);">
+<nav class="site-nav fixed top-0 w-full z-50">
   <div class="max-w-[1600px] mx-auto flex justify-between items-center h-20 px-8">
     <a href="index.html" class="flex items-center"><img src="images/shri_logo.png" alt="Shri" class="h-10" style="object-fit: contain; clip-path: inset(0 3px);" /></a>
     <div class="hidden md:flex gap-12">
@@ -74,12 +74,12 @@
 <main class="max-w-[1600px] mx-auto px-8 pt-32 pb-24 flex flex-col gap-16">
 
   <!-- Header -->
-  <section>
+  <section class="reveal">
     <a href="projects.html" class="inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest mb-8 hover:underline" style="color: var(--secondary);"><span class="material-symbols-outlined text-[1rem]">arrow_back</span> Back to Projects</a>
     <div class="section-label mb-8">Northeastern University · MS, Mechatronics, Robotics, and Automation Engineering</div>
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
       <div>
-        <h1 class="text-headline-md mb-2" style="color: var(--on-background);">Academic Research</h1>
+        <h1 class="page-heading mb-2">Academic Research</h1>
         <p class="text-body-sm" style="color: var(--on-surface-variant);">10 projects across SLAM, Computer Vision, Planning, and Reinforcement Learning.</p>
       </div>
       <div class="flex gap-2 flex-wrap">
@@ -97,7 +97,7 @@
   <!-- Projects Grid -->
   <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="rl">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="rl">
       <img src="https://raw.githubusercontent.com/shrirag10/ROBUSTWALKER/main/assets/go1_trotting.png" alt="ROBUSTWALKER" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>smart_toy</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">ROBUSTWALKER</h3>
@@ -110,7 +110,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="rl">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="rl">
       <img src="https://raw.githubusercontent.com/shrirag10/IronStride/master/results/ppo_vs_sac_comparison.gif" alt="IronStride" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>accessibility_new</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">IronStride</h3>
@@ -123,7 +123,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="manipulation">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="manipulation">
       <img src="https://raw.githubusercontent.com/shrirag10/LatentIntercept/main/videos/trained_1m_demo.gif" alt="LatentIntercept" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>precision_manufacturing</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">LatentIntercept</h3>
@@ -136,7 +136,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="manipulation">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="manipulation">
       <img src="images/latentintercept.png" alt="VisionTouch" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>visibility</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">VisionTouch</h3>
@@ -149,7 +149,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="vision">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="vision">
       <img src="https://raw.githubusercontent.com/shrirag10/Neuflowv3/main/results/readme_vis/vkitti_scene18_0.png" alt="NeuFlow v3" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>layers</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">NeuFLOW-v3</h3>
@@ -162,7 +162,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="slam">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="slam">
       <img src="https://static.wixstatic.com/media/a72d75_56bacdb7c72b4a48a732a3eee1fd01d9~mv2.png" alt="3D Mapping RTAB SLAM" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>map</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">3D-Mapping-RTAB-SLAM</h3>
@@ -175,7 +175,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="slam">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="slam">
       <img src="https://static.wixstatic.com/media/a72d75_cfe147392e7b40759488c2798056682f~mv2.png" alt="Dead Reckoning" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>explore</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="text-lg font-bold mb-2" style="color: var(--on-surface);">Dead-Reckoning</h3>
@@ -188,7 +188,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="planning">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="planning">
       <div class="h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b" style="border-color: var(--outline-variant);">
         <span class="material-symbols-outlined text-4xl mb-2" style="color: var(--on-surface-variant);">alt_route</span>
       </div>
@@ -203,7 +203,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="hardware">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="hardware">
       <img src="https://static.wixstatic.com/media/a72d75_ea63948a7b7f4c4a85e76c1300180a24~mv2.jpg" alt="Diode Laser Cutter" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>hardware</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="font-bold text-xl mb-2" style="color: var(--on-surface);">Diode Based Laser Cutter</h3>
@@ -214,7 +214,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="hardware">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="hardware">
       <img src="https://static.wixstatic.com/media/a72d75_a5d188a22e84496ea9904b5a7ab19840~mv2.jpg" alt="Nano Swarm Drone" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>flight</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="font-bold text-xl mb-2" style="color: var(--on-surface);">Nano Swarm Drone</h3>
@@ -225,7 +225,7 @@
       </div>
     </div>
 
-    <div class="project-item bento-card flex flex-col overflow-hidden" data-category="hardware">
+    <div class="project-item bento-card reveal flex flex-col overflow-hidden" data-category="hardware">
       <img src="https://static.wixstatic.com/media/a72d75_2e456d120c5849bd989d7cb2943d25ae~mv2.jpeg" alt="Zerkix ROV" class="h-48 w-full object-cover border-b" style="border-color: var(--outline-variant);" onerror="this.outerHTML='<div class=\'h-48 w-full bg-surface-container flex items-center justify-center p-6 text-center border-b\' style=\'border-color: var(--outline-variant);\'><span class=\'material-symbols-outlined text-4xl mb-2\' style=\'color: var(--on-surface-variant);\'>directions_boat</span></div>'"/>
       <div class="p-6 flex flex-col flex-grow">
         <h3 class="font-bold text-xl mb-2" style="color: var(--on-surface);">Zerkix ROV</h3>
